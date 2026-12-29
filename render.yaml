@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: chibi-clash-6v6
+    runtime: node
+    plan: free
+    buildCommand: echo "Zero-dependency build ready"
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production

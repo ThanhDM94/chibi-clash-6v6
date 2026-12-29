@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chibi Clash 6v6 — Cyber-Manga Tech-TCG (Ver 1.9 • Public PvP Online)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- LOBBY / TEAM & DECK BUILDER / PVP ROOM SCREEN -->
+    <section id="lobby-screen" class="screen active">
+      <header class="lobby-header">
+        <div class="brand">
+          <span class="brand-badge">VER 1.9 • PUBLIC PLAYTEST EDITION • 24 CORE &amp; 53 SUPPORT</span>
+          <h1>CHIBI CLASH <span>6v6</span></h1>
+          <p>Đấu thẻ bài đồng thời • 10 Turn • 24 Core • 53 Card Hỗ trợ • Phòng PvP Online</p>
+        </div>
+        <div class="counter-legend-mini">
+          <div class="legend-pill">🔥 Lửa &gt; 🌪️ Gió &gt; 🪨 Đất &gt; 💧 Nước &gt; 🔥 <strong>+25%</strong></div>
+          <div class="legend-pill">🛡️ Thủ &gt; ⚔️ Công &gt; ✨ Hỗ trợ &gt; 🛡️ <strong>+25%</strong> • Kép <strong>+50%</strong></div>
+          <div style="display:flex; gap:6px; margin-top:2px; flex-wrap:wrap;">
+            <button id="btn-lobby-tutorial" class="btn-mini">❓ Hướng dẫn 60s</button>
+            <button id="btn-lobby-backlog" class="btn-mini" style="border-color:#a855f7; color:#e9d5ff;">📋 Nhật ký Update</button>
+            <button id="btn-lobby-sound" class="btn-mini">🔊 Âm thanh: BẬT</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="lobby-body">
+        <div class="lobby-left">
+          <div class="section-head">
+            <h2>Chọn Đội Hình Core (<span id="selected-count">0</span>/6 — 24 Nhân vật • Không trùng tên)</h2>
+            <div class="preset-bar" id="preset-buttons"></div>
+            <div class="filter-pills" id="core-filter-pills">
+              <button class="filter-pill active" data-cfilter="ALL">Tất cả (24)</button>
+              <button class="filter-pill" data-cfilter="FIRE">🔥 Lửa (6)</button>
+              <button class="filter-pill" data-cfilter="WIND">🌪️ Gió (6)</button>
+              <button class="filter-pill" data-cfilter="EARTH">🪨 Đất (6)</button>
+              <button class="filter-pill" data-cfilter="WATER">💧 Nước (6)</button>
+              <button class="filter-pill" data-cfilter="ROLE_STRIKER">⚔️ Công (8)</button>
+              <button class="filter-pill" data-cfilter="ROLE_TANK">🛡️ Thủ (8)</button>
+              <button class="filter-pill" data-cfilter="ROLE_TACTICIAN">✨ Hỗ trợ (8)</button>
+            </div>
+          </div>
+          <div class="card-catalog" id="core-catalog"></div>
+        </div>
+
+        <aside class="lobby-right">
+          <div class="panel-box">
+            <h3>Đội Hình Ra Sân (<span id="team-size-label">0</span> Core)</h3>
+            <div id="selected-slots" class="selected-slots"></div>
+            <div id="resonance-box" class="resonance-box"></div>
+
+            <!-- 40-CARD SUPPORT DECK SUMMARY & BUILDER TRIGGER -->
+            <div class="deck-summary-bar">
+              <div>
+                <strong>🃏 Bộ bài Hỗ trợ:</strong>
+                <span id="deck-status-label" style="color:#4ade80; font-weight:800;">Tự động tối ưu (40/40)</span>
+              </div>
+              <button id="btn-open-deckbuilder" class="btn-mini" style="background:rgba(249,115,22,0.22); border-color:#f97316;">🛠️ Xây bài 40 lá</button>
+            </div>
+
+            <!-- 3 SAVED TEAM + DECK SLOTS -->
+            <div style="font-size:0.75rem; color:#94a3b8; font-weight:700; margin-top:6px;">💾 Lưu / Tải nhanh Đội hình &amp; Bộ bài:</div>
+            <div class="saved-slots-bar" id="saved-slots-bar"></div>
+          </div>
+
+          <div class="panel-box lobby-start-box">
+            <div class="mode-tabs">
+              <button id="tab-mode-pve" class="mode-tab active">🤖 Đấu Bot AI</button>
+              <button id="tab-mode-pvp" class="mode-tab">🌐 Phòng PvP Online</button>
+            </div>
+
+            <!-- PVE PANEL -->
+            <div id="panel-pve">
+              <label style="font-size:0.76rem; color:#cbd5e1; font-weight:700;">Đội hình Bot AI:</label>
+              <select id="bot-preset-select" class="select-input" style="margin-top:4px;">
+                <option value="random">🎲 Ngẫu nhiên (Đa dạng 24 Core)</option>
+                <option value="balanced_6">6 Core — Cân Bằng Đa Hệ</option>
+                <option value="season1_6">6 Core — Liên Minh Phá Giáp</option>
+                <option value="fortress_5">5 Core — Pháo Đài Phản Chấn (+15% HP)</option>
+                <option value="rush_4">4 Core — Bão Lửa Tốc Biến (+30% HP)</option>
+                <option value="trio_3">3 Core — Tam Trụ Bất Diệt (+45% HP)</option>
+              </select>
+
+              <label style="font-size:0.76rem; color:#cbd5e1; font-weight:700;">Độ khó Trí tuệ Nhân tạo:</label>
+              <select id="bot-difficulty-select" class="select-input" style="margin-top:4px;">
+                <option value="easy">🌱 Dễ — Dành cho người mới làm quen</option>
+                <option value="normal" selected>⚔️ Trung bình — Biết kích Synergy &amp; Vai trò</option>
+                <option value="hard">🔥 Khó — Tính trước SPD, Phá Nộ &amp; Dồn Overkill</option>
+              </select>
+
+              <button id="btn-start-match" class="btn-primary btn-lg" disabled>⚔️ VÀO TRẬN ĐẤU BOT</button>
+            </div>
+
+            <!-- PVP ROOM PANEL -->
+            <div id="panel-pvp" class="pvp-box" style="display:none;">
+              <div>
+                <label style="font-size:0.76rem; color:#cbd5e1; font-weight:700;">Tên hiển thị của bạn:</label>
+                <input id="pvp-player-name" type="text" class="text-input" maxlength="18" placeholder="VD: Bậc Thầy Chibi" style="width:100%; margin-top:4px;" />
+              </div>
+
+              <div style="display:flex; gap:8px;">
+                <button id="btn-pvp-create" class="btn-primary" style="flex:1;">🏠 Tạo Phòng Mới</button>
+                <button id="btn-pvp-quick" class="btn-secondary" style="flex:1; border-color:#38bdf8; color:#bae6fd;">⚡ Ghép Nhanh</button>
+              </div>
+
+              <div class="pvp-input-row">
+                <input id="pvp-room-input" type="text" class="text-input" maxlength="8" placeholder="Nhập Mã Phòng (VD: A7K9P2)" style="text-transform:uppercase;" />
+                <button id="btn-pvp-join" class="btn-secondary">➡️ Vào Phòng</button>
+              </div>
+
+              <div id="pvp-room-status" class="room-code-banner" style="display:none;">
+                <div id="pvp-status-title" style="font-size:0.78rem; color:#bae6fd; font-weight:800;">Mã Phòng Bạn Bè:</div>
+                <div id="pvp-room-code-display" class="room-code-big">------</div>
+                <div id="pvp-status-sub" style="font-size:0.75rem; color:#cbd5e1; margin-bottom:6px;">Đang chờ đối thủ vào phòng...</div>
+                <div style="display:flex; gap:6px; justify-content:center;">
+                  <button id="btn-pvp-copy-link" class="btn-mini">📋 Copy Link Mời</button>
+                  <button id="btn-pvp-leave-room" class="btn-mini btn-danger-outline">✕ Rời phòng</button>
+                </div>
+              </div>
+              <p class="hint-text">Server-Authoritative 100%: Lá bài Hỗ trợ bạn đặt được giấu kín tuyệt đối cho tới khi cả 2 bên cùng chốt lượt!</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BATTLE ARENA SCREEN (MOBILE-FIRST) -->
+    <section id="battle-screen" class="screen">
+      <!-- TOP HUD -->
+      <header class="battle-hud">
+        <div class="hud-players-row">
+          <div class="hud-player hud-p1" id="hud-p1-box">
+            <div class="hud-name"><span id="p1-name-label">👤 BẠN</span> <span id="p1-resonance-tag" class="res-tag"></span></div>
+            <div class="hp-bar-wrap">
+              <div id="p1-hp-fill" class="hp-bar-fill p1-fill"></div>
+              <span id="p1-hp-text" class="hp-bar-text">50 / 50 HP</span>
+            </div>
+          </div>
+
+          <div class="hud-vs-center">
+            <div id="turn-counter" class="turn-num">T1/10</div>
+            <div id="initiative-badge" class="init-badge">⚡ Bạn</div>
+          </div>
+
+          <div class="hud-player hud-p2" id="hud-p2-box">
+            <div class="hud-name"><span id="p2-resonance-tag" class="res-tag"></span> <span id="p2-name-label">BOT 🤖</span></div>
+            <div class="hp-bar-wrap">
+              <div id="p2-hp-fill" class="hp-bar-fill p2-fill"></div>
+              <span id="p2-hp-text" class="hp-bar-text">50 / 50 HP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-toolbar">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span id="phase-label" class="phase-label">🧠 CHIẾN THUẬT</span>
+            <div id="pvp-emote-bar" class="emote-bar" style="display:none;">
+              <button class="btn-mini emote-btn" data-emote="🔥 Quá dữ!">🔥</button>
+              <button class="btn-mini emote-btn" data-emote="😎 Tính cả rồi!">😎</button>
+              <button class="btn-mini emote-btn" data-emote="😱 Á đù Overkill!">😱</button>
+              <button class="btn-mini emote-btn" data-emote="🤝 Hay lắm!">🤝</button>
+            </div>
+          </div>
+          <div class="hud-controls">
+            <button id="btn-battle-sound" class="btn-mini" title="Bật/Tắt âm thanh">🔊</button>
+            <button id="btn-speed" class="btn-mini">⏩ 1x</button>
+            <button id="btn-toggle-log" class="btn-mini btn-log-toggle">📜 Lịch sử (<span id="log-count">0</span>)</button>
+            <button id="btn-rules" class="btn-mini">📖 Luật</button>
+            <button id="btn-quit" class="btn-mini btn-danger-outline">↩</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISUAL COUNTDOWN PROGRESS BAR (50s) -->
+      <div class="countdown-bar-section">
+        <div class="countdown-meta">
+          <span id="countdown-label" class="countdown-label">⏳ Thời gian đưa ra quyết định</span>
+          <span id="turn-timer" class="timer-text">50s / 50s</span>
+        </div>
+        <div class="countdown-track">
+          <div id="countdown-fill" class="countdown-fill"></div>
+        </div>
+      </div>
+
+      <!-- VISUAL SPD ACTION TIMELINE (AVATARS + ROLES) -->
+      <div class="spd-timeline-bar">
+        <span class="timeline-title">⚡ SPD:</span>
+        <div id="spd-timeline" class="timeline-list"></div>
+      </div>
+
+      <!-- ARENA BOARDS -->
+      <main id="arena-main" class="arena-full">
+        <!-- OPPONENT BOARD -->
+        <div class="board-row-wrap bot-side">
+          <div class="side-label">
+            <span id="opp-board-title">🤖 ĐỘI HÌNH ĐỐI THỦ</span>
+            <span id="p2-deck-count" class="deck-mini">Deck: 40/40</span>
+          </div>
+          <div id="p2-board" class="board-grid"></div>
+        </div>
+
+        <!-- ACTION CALLOUT BANNER -->
+        <div id="action-banner" class="action-banner">
+          Chọn thẻ Hỗ trợ bên dưới rồi chạm vào Core mục tiêu!
+        </div>
+
+        <!-- PLAYER BOARD -->
+        <div class="board-row-wrap player-side">
+          <div class="side-label">
+            <span id="my-board-title">👤 ĐỘI HÌNH CỦA BẠN</span>
+            <span id="p1-deck-count" class="deck-mini">Deck: 40/40</span>
+          </div>
+          <div id="p1-board" class="board-grid"></div>
+        </div>
+
+        <!-- LARGE, MOBILE-FRIENDLY SUPPORT HAND TRAY -->
+        <div class="hand-tray">
+          <div class="hand-header">
+            <strong>🃏 BÀI HỖ TRỢ TRÊN TAY</strong>
+            <span id="hand-sub-info">Vuốt ngang trên Mobile • Miễn phí Mana</span>
+          </div>
+          <div id="hand-cards" class="hand-cards"></div>
+        </div>
+      </main>
+
+      <!-- STICKY THUMB-ZONE ACTION BAR -->
+      <div class="sticky-action-bar">
+        <button id="btn-undo" class="btn-secondary" disabled>↩ Hoàn tác (<span id="queued-count">0</span>)</button>
+        <button id="btn-end-turn" class="btn-primary btn-end-main">⚡ KẾT THÚC TURN</button>
+      </div>
+    </section>
+
+    <!-- MANGA ULTIMATE CUT-IN OVERLAY -->
+    <div id="ultimate-cutin" class="ultimate-cutin hidden">
+      <div id="cutin-band" class="cutin-band elem-FIRE">
+        <div id="cutin-portrait" class="cutin-portrait"></div>
+        <div class="cutin-text">
+          <span class="cutin-tag">🌟 TUYỆT CHIÊU 3 NỘ • ULTIMATE</span>
+          <div id="cutin-skill" class="cutin-skill">LIÊN HOÀN BỘC PHÁ!</div>
+          <div id="cutin-actor" class="cutin-actor">Baku — Tiểu Quỷ Hỏa Quyền</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PVP EMOTE TOAST -->
+    <div id="emote-toast" class="emote-toast hidden"></div>
+
+    <!-- MANGA OVERKILL / KO IMPACT CALLOUT -->
+    <div id="overkill-callout" class="overkill-callout hidden">
+      <div id="overkill-title" class="overkill-title">💥 OVERKILL!</div>
+      <div id="overkill-detail" class="overkill-detail"></div>
+    </div>
+
+    <!-- FLOATING CORE INSPECTOR TOOLTIP -->
+    <div id="core-tooltip" class="core-tooltip hidden"></div>
+
+    <!-- SLIDE-OUT HISTORY LOG DRAWER -->
+    <aside id="log-drawer" class="log-drawer hidden">
+      <div class="log-drawer-head">
+        <h3>📜 Lịch Sử Thao Tác &amp; Giao Tranh</h3>
+        <button id="btn-close-log" class="btn-mini">✕ Đóng</button>
+      </div>
+      <div id="combat-log" class="log-entries"></div>
+    </aside>
+
+    <!-- 40-CARD SUPPORT DECKBUILDER MODAL -->
+    <div id="deckbuilder-modal" class="modal hidden">
+      <div class="modal-card modal-xl">
+        <div class="modal-head">
+          <h2>🃏 Xây Dựng Bộ Bài Hỗ Trợ (<span id="db-total-count">40</span>/40 lá • Tối đa 3 bản sao/tên)</h2>
+          <button id="btn-close-deckbuilder" class="btn-mini">✕ Đóng</button>
+        </div>
+        <div class="deckbuilder-toolbar">
+          <div class="filter-pills" id="db-filter-pills">
+            <button class="filter-pill active" data-filter="ALL">Tất cả (32)</button>
+            <button class="filter-pill" data-filter="FIRE">🔥 Lửa</button>
+            <button class="filter-pill" data-filter="WIND">🌪️ Gió</button>
+            <button class="filter-pill" data-filter="EARTH">🪨 Đất</button>
+            <button class="filter-pill" data-filter="WATER">💧 Nước</button>
+            <button class="filter-pill" data-filter="NEUTRAL">✨ Đa dụng / Combo</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-db-autofill" class="btn-mini" style="background:rgba(16,185,129,0.22); border-color:#10b981;">✨ Gợi ý 40 lá theo Đội hình</button>
+            <button id="btn-db-clear" class="btn-mini btn-danger-outline">🗑️ Xóa về 0</button>
+            <button id="btn-db-save" class="btn-primary" style="padding:6px 14px; font-size:0.8rem;">✅ Áp dụng Bộ bài</button>
+          </div>
+        </div>
+        <div id="deckbuilder-grid" class="deckbuilder-grid"></div>
+      </div>
+    </div>
+
+    <!-- 60-SECOND INTERACTIVE TUTORIAL MODAL -->
+    <div id="tutorial-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>🎓 Hướng Dẫn Nhanh 60 Giây (<span id="tut-step-num">1/4</span>)</h2>
+          <button id="btn-close-tutorial" class="btn-mini">✕</button>
+        </div>
+        <div id="tut-content" class="tutorial-slide"></div>
+        <div class="tutorial-nav">
+          <button id="btn-tut-prev" class="btn-secondary">← Trước</button>
+          <button id="btn-tut-next" class="btn-primary">Tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKLOG / CHANGELOG MODAL -->
+    <div id="backlog-modal" class="modal hidden">
+      <div class="modal-card modal-xl">
+        <div class="modal-head">
+          <h2>📋 Nhật Ký Cập Nhật (Update Backlog — File: BACKLOG_UPDATES.md)</h2>
+          <button id="btn-close-backlog" class="btn-mini">✕ Đóng</button>
+        </div>
+        <div class="modal-body" style="overflow-y:auto; font-size:0.84rem; line-height:1.55;">
+          <div style="background:rgba(16,232,158,0.14); border:1px solid rgba(16,232,158,0.48); border-radius:10px; padding:12px; margin-bottom:10px;">
+            <strong style="color:#6ee7b7; font-size:0.95rem;">🌐 Ver 1.9 (2026-12-29) — Mở Cổng Public Playtest (HTTPS + WSS) &amp; Đóng Gói Cloud 24/7</strong>
+            <ul style="margin-top:6px;">
+              <li><strong>Tối Ưu Mạng 4G &amp; Bảo Mật Server:</strong> Giảm dung lượng bộ 24 ảnh từ 13MB xuống 2MB (tải siêu tốc trên điện thoại), bật HTTP Cache, Whitelist bảo mật đường dẫn và giới hạn gói tin WebSocket.</li>
+              <li><strong>Hỗ Trợ Public Tunnel &amp; Cloud Deploy:</strong> Chơi trực tiếp qua link Internet HTTPS/WSS hoặc mạng Wi-Fi LAN, kèm sẵn <code>Dockerfile</code> &amp; <code>render.yaml</code> cho Cloud 24/7.</li>
+            </ul>
+          </div>
+          <div style="background:rgba(56,189,248,0.11); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:12px; margin-bottom:10px;">
+            <strong style="color:#7dd3fc; font-size:0.95rem;">🖼️ Ver 1.8 (2026-12-29) — Đồng Bộ Hóa 100% Thiết Kế Ver 2 Với Ver 1 (24/24 Manga Chibi Portraits)</strong>
+            <ul style="margin-top:6px;">
+              <li><strong>24/24 Chân Dung Manga Chibi Độ Phân Giải Cao:</strong> Toàn bộ 12 nhân vật Ver 2 và Goro đã được đồng bộ sang ảnh chân dung <code>.jpg</code> cùng nét vẽ, ánh sáng và chất liệu với Ver 1 (không còn thẻ SVG phẳng).</li>
+              <li><strong>Thống Nhất Khung Thẻ &amp; Bộ Lọc:</strong> Đồng bộ 100% thanh tiêu đề đỉnh thẻ và bổ sung bộ lọc nhanh theo cả 4 Nguyên tố lẫn 3 Vai trò (Công / Thủ / Hỗ trợ).</li>
+            </ul>
+          </div>
+          <div style="background:rgba(192,108,255,0.12); border:1px solid rgba(192,108,255,0.38); border-radius:10px; padding:12px; margin-bottom:10px;">
+            <strong style="color:#f0abfc; font-size:0.95rem;">🎨 Ver 1.7 (2026-12-29) — Thiết Kế Lại Thẻ Bài Cyber-Manga Tech-TCG (1A + 2A + 3A)</strong>
+            <ul style="margin-top:6px;">
+              <li><strong>Khung Vát Góc &amp; Tên Đỉnh Thẻ:</strong> Mở rộng khung tranh dọc (~70% thẻ), tên in hoa đậm trên gờ đỉnh, nhãn Vai trò bậc thang góc trái và <strong>Thanh Đèn 3 Nộ</strong> tích hợp bên sườn phải.</li>
+              <li><strong>Hộp Chỉ Số <code>ATK/HP</code> &amp; Ngữ Cảnh Thông Minh:</strong> Hộp lớn góc phải hiện <code>ATK/HP</code> (+Khiên); nền đen góc trái hiện <em>Mô tả kỹ năng</em> ở Phòng chờ và tự chuyển thành <em>Thanh máu + DEF/SPD + Buff</em> trên Sân đấu. Đồng bộ 100% sang 53 thẻ Hỗ trợ.</li>
+            </ul>
+          </div>
+          <div style="background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.3); border-radius:10px; padding:12px; margin-bottom:10px;">
+            <strong style="color:#f0abfc; font-size:0.95rem;">🚀 Ver 1.6 (2026-12-29) — Bản Mở Rộng Season 1 (+12 Core &amp; +20 Hỗ Trợ)</strong>
+            <ul style="margin-top:6px;">
+              <li><strong>24 Nhân vật Core (12 Core Mới):</strong> Rekka, Kazan, Akari (Lửa) • Hayate, Fujin, Rin (Gió) • Roku, Dogu, Kohaku (Đất) • Yuki, Shio, Coral (Nước).</li>
+              <li><strong>53 Thẻ Hỗ trợ (20 Thẻ Mới):</strong> Thêm 4 thẻ diện rộng <code>ALL_ENEMIES</code> (Mưa Tàn Tro, Ngược Gió Trói Chân, Trọng Lực Ngàn Cân, Sương Độc Lan Tỏa) và 16 thẻ chiến thuật chuyên sâu (Đoạt Khí Trảm, Châm Ngòi Nổ, Tam Tinh Trận, Lật Kèo Sinh Tử, Tinh Binh Cộng Hưởng...).</li>
+              <li><strong>Hệ thống Lưu trữ Backlog:</strong> Toàn bộ lịch sử cập nhật được lưu trữ chuẩn hóa tại <code>BACKLOG_UPDATES.md</code>.</li>
+            </ul>
+          </div>
+          <div style="background:var(--bg-panel-2); border:1px solid var(--border-subtle); border-radius:10px; padding:12px;">
+            <strong style="color:#7dd3fc;">⚡ Ver 1.5 — Manga Chibi Art, Ultimate Cut-in, Web Audio, Deckbuilder 40 lá &amp; Realtime PvP</strong>
+            <ul style="margin-top:6px;">
+              <li>Ra mắt hệ thống WebSocket PvP Server-Authoritative (Mã phòng 6 ký tự, Ghép nhanh, Fog-of-War chống lộ bài, Reconnect).</li>
+              <li>Kiểm định cân bằng 1.000 ván tự động, nâng cấp Bot AI 3 cấp độ và Deckbuilder 40 lá.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <div id="rules-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>📖 Quy Tắc Chuẩn — Ver 1.5</h2>
+          <button id="btn-close-rules" class="btn-mini">✕</button>
+        </div>
+        <div class="modal-body">
+          <ul>
+            <li><strong>10 Turn Đồng thời (50s/lượt):</strong> Cả 2 bên bí mật gán 0–5 lá Hỗ trợ rồi bấm <strong>[Kết thúc]</strong>. Hết Turn 8 cạn 40 lá → Turn 9–10 là Pha Sinh Tử!</li>
+            <li><strong>Khắc Kép (+50% SUPER COUNTER):</strong> 🔥 Lửa &gt; 🌪️ Gió &gt; 🪨 Đất &gt; 💧 Nước &gt; 🔥 Lửa (<strong>+25%</strong>) cộng dồn với 🛡️ Thủ &gt; ⚔️ Công &gt; ✨ Hỗ trợ &gt; 🛡️ Thủ (<strong>+25%</strong>).</li>
+            <li><strong>3 Nộ &amp; Ultimate Cut-in:</strong> Đầy 3 Nộ tự động tung Tuyệt chiêu. Khi Core bị hạ gục vẫn <strong>giữ nguyên thanh Nộ</strong> để lật kèo sau 2 turn hồi sinh!</li>
+            <li><strong>Đánh gục &amp; Overkill:</strong> Hạ gục Core địch gây sát thương tràn (tối đa <code>6 HP</code>) + <code>4 HP KO Bonus</code> trừ thẳng vào 50 HP đối thủ.</li>
+            <li><strong>Cộng hưởng Tinh gọn:</strong> Đặt ít hơn 6 Core giúp mỗi ô trống cộng <code>+15% HP</code>, <code>+13.5% ATK</code>, <code>+9% DEF</code> và tăng <code>SPD</code> cho toàn đội.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameover-modal" class="modal hidden">
+      <div class="modal-card gameover-card">
+        <h2 id="gameover-title">🏆 CHIẾN THẮNG!</h2>
+        <p id="gameover-reason"></p>
+        <div id="gameover-stats" class="gameover-stats"></div>
+        <div class="gameover-actions">
+          <button id="btn-rematch" class="btn-primary">🔄 Đấu Lại</button>
+          <button id="btn-back-lobby" class="btn-secondary">🛠️ Về Phòng Chờ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

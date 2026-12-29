@@ -1,0 +1,13 @@
+{
+  "name": "chibi-clash-6v6",
+  "version": "1.9.0",
+  "description": "Chibi Clash 6v6 — Cyber-Manga Tactical Card Battler with Server-Authoritative Realtime WebSocket PvP",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
