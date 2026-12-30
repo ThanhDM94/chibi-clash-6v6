@@ -5,6 +5,19 @@
 
 ---
 
+## 🐙 [Ver 1.9.1] — 2026-12-30 | Phát Hành Mã Nguồn Lên GitHub Public & Tích Hợp 1-Click Cloud Deploy
+
+### 1. Tổng Quan Bản Cập Nhật
+- Đẩy toàn bộ mã nguồn dự án lên GitHub Public Repository chính thức tại **`https://github.com/ThanhDM94/chibi-clash-6v6`**.
+- Bổ sung `README.md` tích hợp nút **1-Click Deploy to Render** (`render.yaml` Blueprint) giúp khởi tạo máy chủ Webgame + WebSocket PvP chạy 24/7 miễn phí trên Cloud mà không phụ thuộc máy cá nhân.
+
+### 2. Danh Sách File Thay Đổi
+- `README.md` — Tài liệu hướng dẫn & nút bấm `Deploy to Render` 1-Click.
+- `start-public.bat` — Tối ưu giao thức `--protocol http2` cho đường hầm Cloudflare.
+- `BACKLOG_UPDATES.md` — Ghi nhận mốc phát hành GitHub `Ver 1.9.1`.
+
+---
+
 ## 🌐 [Ver 1.9.0] — 2026-12-29 | Mở Cổng Public Playtest (Internet / LAN) & Đóng Gói Deploy Cloud 24/7
 
 ### 1. Tổng Quan Bản Cập Nhật

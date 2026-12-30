@@ -9,10 +9,10 @@ timeout /t 2 >nul
 
 if exist "%~dp0cloudflared.exe" (
   echo [2/2] Dang mo duong link Public HTTPS + WebSocket...
-  "%~dp0cloudflared.exe" tunnel --no-autoupdate --url http://127.0.0.1:4173
+  "%~dp0cloudflared.exe" tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:4173
 ) else (
   echo Dang tai Cloudflare Quick Tunnel (lan dau tien)...
   powershell -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe' -OutFile '%~dp0cloudflared.exe' -UseBasicParsing"
-  "%~dp0cloudflared.exe" tunnel --no-autoupdate --url http://127.0.0.1:4173
+  "%~dp0cloudflared.exe" tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:4173
 )
 pause
